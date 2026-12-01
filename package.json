@@ -1,0 +1,19 @@
+{
+  "name": "laan-budget-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Laan - a simple personal budget and travel planning app for Render and Supabase",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check routes/data.js && node --check routes/currency.js && node --check config/supabase.js && node --test tests/*.test.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0"
+  }
+}

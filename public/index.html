@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f8f3">
+  <meta name="description" content="Laan is a simple personal budget tracker with thoughtful travel planning.">
+  <title>Laan — Make room for what matters</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script defer src="/js/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner wrap">
+      <a href="#home" class="brand" data-view="home" aria-label="Laan home"><span class="brand-mark">L</span><span class="brand-text">laan<small>budget with intention</small></span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <button type="button" class="nav-link active" data-view="home">Home</button>
+        <button type="button" class="nav-link" data-view="overview">Overview</button>
+        <button type="button" class="nav-link" data-view="transactions">Transactions</button>
+        <button type="button" class="nav-link" data-view="trips">Plan a Trip</button>
+      </nav>
+      <div class="account-controls"><span id="account-name" class="account-name" hidden></span><button id="account-button" class="button small secondary" type="button">Log in</button></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="view-home" class="view active" aria-label="Home">
+      <div class="hero wrap">
+        <div class="hero-content fade-in"><span class="eyebrow"><span class="dot"></span> Your money, a little more mindful</span>
+          <h1>More life.<br><em>Less money stress.</em></h1>
+          <p>Meet Laan, your calm space to track everyday spending, stay on budget, and plan the trips worth saving for.</p>
+          <div class="hero-actions"><button type="button" class="button primary" id="hero-start">Start budgeting <span aria-hidden="true">↗</span></button><span class="subtle-note">Simple to use. Made for real life.</span></div>
+          <div class="trust-row"><span>✓ Track what matters</span><span>✓ Plan your next adventure</span></div>
+        </div>
+        <div class="hero-art fade-in" aria-label="Illustration of a budget summary">
+          <div class="floating-stamp">small steps,<br><em>big freedom.</em></div>
+          <div class="mock-card"><div class="mock-top"><span class="mock-label">Your monthly picture</span><span class="mock-circle">↗</span></div><small>Available to spend</small><strong>₱12,480.00</strong><div class="mock-divider"></div><div class="mock-row"><span>Income</span><b>₱25,000</b></div><div class="mock-row"><span>Expenses</span><b>₱12,520</b></div><div class="mock-pills"><span>Food & drinks</span><span>Shopping</span><span>Travel</span></div></div>
+          <span class="decor-asterisk" aria-hidden="true">✳</span>
+        </div>
+      </div>
+      <div class="story-band"><div class="wrap band-inner"><span>MORE CLARITY</span><span class="band-star">✳</span><span>MORE POSSIBILITIES</span><span class="band-star">✳</span><span>MORE YOU</span></div></div>
+      <section class="features wrap"><div class="section-heading"><span class="eyebrow">The little things add up</span><h2>Good with money.<br><em>Good for living.</em></h2><p>Everything you need, nothing you don't.</p></div>
+        <div class="feature-grid"><article class="feature"><span class="feature-icon">◈</span><h3>See where it goes</h3><p>Quickly record income and expenses and get a clearer picture of your everyday spending.</p><span class="feature-number">01 / OVERVIEW</span></article><article class="feature"><span class="feature-icon">◎</span><h3>Find your rhythm</h3><p>Set a monthly budget, notice patterns, and build confidence one transaction at a time.</p><span class="feature-number">02 / TRANSACTIONS</span></article><article class="feature"><span class="feature-icon">✳</span><h3>Dream a little bigger</h3><p>Build a travel budget and check real exchange rates before you pack your bags.</p><span class="feature-number">03 / PLAN A TRIP</span></article></div>
+      </section>
+      <section class="closing-cta"><div class="wrap cta-inner"><div><span class="eyebrow">Your next chapter starts here</span><h2>A simpler way to<br><em>make things happen.</em></h2><p>For the essentials, the occasional treat, and that trip you've been thinking about.</p></div><button type="button" class="button primary" id="cta-start">Let's get started ↗</button></div></section>
+    </section>
+
+    <section id="view-overview" class="view dashboard wrap" aria-label="Overview" hidden>
+      <div class="page-heading"><div><span class="eyebrow">Welcome back</span><h1>My overview<span class="accent-dot">.</span></h1><p>A clear view of what you've earned, spent, and saved.</p></div><button class="button primary" data-action="new-transaction">+ Add transaction</button></div>
+      <div class="summary-grid"><article class="stat-card"><span>Available balance</span><strong id="stat-balance">₱0.00</strong><small>Based on your recorded transactions</small></article><article class="stat-card"><span>Total income</span><strong id="stat-income">₱0.00</strong><small>All recorded income</small></article><article class="stat-card"><span>Total expenses</span><strong id="stat-expense">₱0.00</strong><small>All recorded expenses</small></article></div>
+      <div class="dashboard-grid"><article class="panel"><div class="panel-top"><div><span class="eyebrow">This month</span><h2>Monthly budget</h2></div><button class="text-button" id="edit-budget">Set budget ↗</button></div><div class="budget-row"><strong id="budget-spent">₱0</strong><span id="budget-cap">of ₱0 budget</span></div><div class="progress"><div id="budget-progress"></div></div><p id="budget-hint" class="muted">Set a budget to start tracking progress.</p></article>
+        <article class="panel"><div class="panel-top"><div><span class="eyebrow">Your spending</span><h2>By category</h2></div></div><div id="category-bars" class="category-bars empty-space">No expenses yet.</div></article></div>
+      <article class="panel recent-panel"><div class="panel-top"><div><span class="eyebrow">The latest</span><h2>Recent transactions</h2></div><button class="text-button" data-view="transactions">View all ↗</button></div><div id="recent-list" class="transaction-list empty-space">No transactions yet.</div></article>
+    </section>
+
+    <section id="view-transactions" class="view dashboard wrap" aria-label="Transactions" hidden>
+      <div class="page-heading"><div><span class="eyebrow">Every peso counts</span><h1>Transactions<span class="accent-dot">.</span></h1><p>Your spending story, all in one place.</p></div><button class="button primary" data-action="new-transaction">+ Add transaction</button></div>
+      <div class="panel"><div class="filters"><label class="search-field"><span class="visually-hidden">Search transactions</span><input id="transaction-search" type="search" placeholder="Search by category or note"></label><label class="select-field"><span class="visually-hidden">Filter type</span><select id="transaction-filter"><option value="all">All transactions</option><option value="income">Income</option><option value="expense">Expenses</option></select></label></div><div id="transaction-list" class="transaction-list empty-space">No transactions yet. Add your first one!</div></div>
+    </section>
+
+    <section id="view-trips" class="view dashboard wrap" aria-label="Plan a Trip" hidden>
+      <div class="page-heading"><div><span class="eyebrow">Save for somewhere special</span><h1>Plan a trip<span class="accent-dot">.</span></h1><p>Give your travel dreams a practical starting point.</p></div><button class="button primary" data-action="new-trip">+ New trip</button></div>
+      <div class="trip-layout"><article class="panel"><div class="panel-top"><div><span class="eyebrow">Your adventures</span><h2>Upcoming trips</h2></div></div><div id="trip-list" class="trip-grid empty-space">No trips planned yet.</div></article>
+        <article class="panel converter"><span class="eyebrow">Frankfurter Exchange Rates API</span><h2>Currency converter</h2><p class="muted">Estimate the value of your budget abroad.</p><form id="currency-form"><label>Amount<input id="currency-amount" type="number" step="0.01" min="0.01" value="1000" required></label><div class="currency-fields"><label>From<select id="currency-from"><option value="PHP">PHP · Peso</option><option value="USD">USD · Dollar</option><option value="EUR">EUR · Euro</option><option value="JPY">JPY · Yen</option><option value="SGD">SGD · Dollar</option><option value="KRW">KRW · Won</option><option value="THB">THB · Baht</option><option value="MYR">MYR · Ringgit</option><option value="AUD">AUD · Dollar</option><option value="GBP">GBP · Pound</option></select></label><label>To<select id="currency-to"><option value="JPY">JPY · Yen</option><option value="USD">USD · Dollar</option><option value="EUR">EUR · Euro</option><option value="PHP">PHP · Peso</option><option value="SGD">SGD · Dollar</option><option value="KRW">KRW · Won</option><option value="THB">THB · Baht</option><option value="MYR">MYR · Ringgit</option><option value="AUD">AUD · Dollar</option><option value="GBP">GBP · Pound</option></select></label></div><button class="button primary full" type="submit">Convert currency ↗</button></form><div id="currency-output" class="currency-result" aria-live="polite"><span class="muted">Choose currencies and convert to see the latest reference rate.</span></div><small class="muted">Indicative reference rates only; actual card or exchange fees may differ.</small></article></div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap footer-inner"><span class="footer-brand">laan<span>.</span></span><span>Small steps. Big possibilities.</span><span>Made with intention · © <span id="year"></span></span></div></footer>
+
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button id="modal-close" class="close-button" type="button" aria-label="Close dialog">×</button><div id="modal-content"></div></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
