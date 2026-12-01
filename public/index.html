@@ -1,76 +1,535 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f9f8f3">
-  <meta name="description" content="Laan is a simple personal budget tracker with thoughtful travel planning.">
-  <title>Laan — Make room for what matters</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-  <script defer src="/js/app.js"></script>
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>Laan — Every peso has a purpose.</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/css/style.css"/><link rel="stylesheet" href="/css/auth.css"/> 
+<link rel="stylesheet" href="/css/home.css"/>
+<link rel="stylesheet" href="/css/mobile.css"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="/js/tailwind-config.js"></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="header-inner wrap">
-      <a href="#home" class="brand" data-view="home" aria-label="Laan home"><span class="brand-mark">L</span><span class="brand-text">laan<small>budget with intention</small></span></a>
-      <nav class="nav" aria-label="Main navigation">
-        <button type="button" class="nav-link active" data-view="home">Home</button>
-        <button type="button" class="nav-link" data-view="overview">Overview</button>
-        <button type="button" class="nav-link" data-view="transactions">Transactions</button>
-        <button type="button" class="nav-link" data-view="trips">Plan a Trip</button>
-      </nav>
-      <div class="account-controls"><span id="account-name" class="account-name" hidden></span><button id="account-button" class="button small secondary" type="button">Log in</button></div>
-    </div>
-  </header>
+<body class="min-h-screen flex flex-col"><div id="app-message" role="status" hidden></div><header class="topbar" id="shared-header"><div class="topbar-inner"><a class="brand" href="/" data-view="home" aria-label="Laan home"><img src="/assets/laan-logo.png" alt=""><span><strong>Laan</strong><small>Every peso has a purpose.</small></span></a><nav id="main-nav" aria-label="Main navigation"><a href="/" data-view="home" aria-current="page"><span class="mobile-nav-icon material-symbols-outlined" aria-hidden="true">home</span><span>Home</span></a><a href="/?view=overview" data-view="overview"><span class="mobile-nav-icon material-symbols-outlined" aria-hidden="true">dashboard</span><span>Overview</span></a><a href="/?view=transactions" data-view="transactions"><span class="mobile-nav-icon material-symbols-outlined" aria-hidden="true">receipt_long</span><span>Transactions</span></a><a href="/?view=plan-a-trip" data-view="plan-a-trip"><span class="mobile-nav-icon material-symbols-outlined" aria-hidden="true">flight_takeoff</span><span>Plan a Trip</span></a></nav><div class="account-actions" id="account-actions" aria-busy="true"><span class="account-placeholder skeleton" id="account-placeholder" aria-hidden="true"></span><button class="quiet" id="login-button" hidden type="button">Log in</button><button class="primary" id="signup-button" hidden type="button">Sign up</button><span id="home-user" hidden><span class="profile-avatar material-symbols-outlined" aria-hidden="true">person</span><span id="profile-name"></span></span><button class="quiet" id="logout-button" hidden type="button">Sign out</button></div></div></header><main class="landing-main" id="home-view"><section class="hero"><div class="hero-copy"><span class="eyebrow">A LITTLE MORE INTENTIONAL.</span><h1>Every peso<br>has a <em>purpose.</em></h1><p>Make room for what matters. Keep track of everyday spending, stay within your budget, and plan your next adventure — all in one simple place.</p><div class="hero-actions"><button id="get-started" class="primary" type="button">Get started <span aria-hidden="true">↗</span></button><a href="#features" class="quiet">Explore features</a></div></div><div class="hero-visual"><div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div><div class="preview" aria-label="Illustrative budget tracker preview"><div class="preview-top"><span>Your monthly overview</span><span class="sample">Example</span></div><p class="preview-label">Available balance</p><strong class="balance" data-count="12500">₱12,500.00</strong><div class="preview-metrics"><div><small>Income</small><b>₱20,000</b></div><div><small>Expenses</small><b>₱7,500</b></div></div><div class="preview-budget"><div><b>Monthly budget</b><small>50% used</small></div><div class="track"><span></span></div><small>₱7,500 remaining</small></div><div class="preview-trip"><span class="feature-icon" aria-hidden="true">✈</span><div><b>Plan your next trip</b><small>Budget in any supported currency</small></div><span aria-hidden="true">↗</span></div></div><div class="floating-note" aria-hidden="true"><span class="note-check">✓</span><span><b>Little steps add up.</b><small>Make your money work for you.</small></span></div><span class="visual-caption">Illustrative dashboard · Your money, in focus</span></div></section>
+<section id="features" class="features" aria-label="Features"><article><span class="feature-icon" aria-hidden="true">₱</span><div><h2>Track your spending</h2><p>Know where your money goes.</p></div></article><article><span class="feature-icon" aria-hidden="true">◎</span><div><h2>Stay on budget</h2><p>Set a limit that works for you.</p></div></article><article><span class="feature-icon" aria-hidden="true">✈</span><div><h2>Plan a trip</h2><p>Estimate costs with currency conversion.</p></div></article></section><section class="detail-section" id="how-it-works"><div class="section-intro"><span class="eyebrow">EVERYDAY MONEY, MADE SIMPLE</span><h2>Small habits. Clearer finances.</h2><p>Spend less time managing your money and more time living your life.</p></div><div class="detail-grid"><article class="detail-card"><span class="step-number">01</span><h3>Record your spending</h3><p>Add income and expenses as they happen. Organize transactions into familiar categories so you can see where your money goes.</p><div class="sample-row"><span>Groceries</span><b>−₱650</b></div><div class="sample-row"><span>Allowance</span><b class="positive">+₱2,000</b></div><small>Illustrative transactions</small></article><article class="detail-card"><span class="step-number">02</span><h3>Set a monthly budget</h3><p>Choose a spending limit that suits your needs. See how much you have used and how much is left at a glance.</p><div class="sample-row"><span>Monthly budget</span><b>₱15,000</b></div><div class="track"><span></span></div><small>Example: 50% used</small></article></div></section><section class="detail-section travel-section"><div><span class="eyebrow">MAKE ROOM FOR ADVENTURE</span><h2>Plan your next trip with confidence.</h2><p>Estimate accommodation, food, transportation and activities in your destination’s currency. Laan converts your estimates to pesos using Frankfurter reference rates.</p><p>Travel plans stay separate from your everyday spending until you record an actual transaction.</p><button class="primary" type="button" data-view="plan-a-trip">Explore trip planning ↗</button></div><article class="detail-card travel-preview"><div class="travel-route" aria-hidden="true"><span>PH</span><svg viewBox="0 0 200 48" fill="none"><path class="route-line" d="M5 37 Q100 -25 195 37" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5"/><path d="M92 11l21 0-15 13 1-8z" fill="currentColor"/></svg><span>JP</span></div><span class="sample">Illustrative trip</span><h3>Japan getaway</h3><div class="sample-row"><span>Target budget</span><b>₱30,000</b></div><div class="sample-row"><span>Estimated expenses</span><b>₱22,000</b></div><div class="sample-row"><span>Remaining budget</span><b class="positive">₱8,000</b></div><small>Reference rates may differ from payment rates.</small></article></section><section class="home-cta"><h2>Give every peso a purpose.</h2><p>Start with one transaction, one budget, or one future trip.</p><button type="button" class="primary" data-view="overview" data-register="true">Get started ↗</button></section></main><section id="dashboard-skeleton" class="dashboard-skeleton" hidden aria-busy="true" aria-label="Loading your budget"><div class="skeleton sk-title"></div><div class="skeleton sk-subtitle"></div><div class="sk-grid"><div class="sk-card"><div class="skeleton sk-subtitle"></div><div class="skeleton sk-value"></div></div><div class="sk-card"><div class="skeleton sk-subtitle"></div><div class="skeleton sk-value"></div></div><div class="sk-card"><div class="skeleton sk-subtitle"></div><div class="skeleton sk-value"></div></div></div><div class="sk-grid lower"><div class="sk-card"><div class="skeleton sk-title"></div><div class="skeleton sk-value"></div><div class="skeleton sk-line"></div></div><div class="sk-card"><div class="skeleton sk-title"></div><div class="skeleton sk-line"></div><div class="skeleton sk-line"></div></div></div><div class="sk-card"><div class="skeleton sk-title"></div><div class="skeleton sk-line"></div><div class="skeleton sk-line"></div></div></section><section id="dashboard-error" class="dashboard-skeleton" hidden><p id="dashboard-error-message" role="alert"></p><button class="primary" id="retry-dashboard" type="button">Try again</button></section><!-- Main Content -->
+<main id="dashboard-view" class="w-full bg-surface flex-1" hidden>
+<div class="max-w-7xl mx-auto px-gutter-desktop py-space-xl">
+<div class="relative w-full">
+<!-- Ambient Atmospheric Backing Glow -->
+<div class="absolute -top-12 left-1/4 w-96 h-96 rounded-full bg-primary/5 blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-28 right-12 w-80 h-80 rounded-full bg-tertiary/5 blur-3xl pointer-events-none -z-10"></div>
+<!-- ==================== VIEW 1: OVERVIEW ==================== -->
+<div class="view-section fade-in" id="view-overview">
+<!-- Top Greeting Section -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+<div class="flex flex-col space-y-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Financial Grounding</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span id="overview-month" class="font-label-sm text-label-sm text-on-surface-variant"></span>
+</div>
+<h1 id="greeting" class="font-display-lg text-display-lg text-on-surface tracking-tight">Welcome</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                Track your spending and plan for what matters.
+              </p>
+</div>
+<div class="flex items-center gap-space-sm pt-space-xs md:pt-0">
 
-  <main>
-    <section id="view-home" class="view active" aria-label="Home">
-      <div class="hero wrap">
-        <div class="hero-content fade-in"><span class="eyebrow"><span class="dot"></span> Your money, a little more mindful</span>
-          <h1>More life.<br><em>Less money stress.</em></h1>
-          <p>Meet Laan, your calm space to track everyday spending, stay on budget, and plan the trips worth saving for.</p>
-          <div class="hero-actions"><button type="button" class="button primary" id="hero-start">Start budgeting <span aria-hidden="true">↗</span></button><span class="subtle-note">Simple to use. Made for real life.</span></div>
-          <div class="trust-row"><span>✓ Track what matters</span><span>✓ Plan your next adventure</span></div>
-        </div>
-        <div class="hero-art fade-in" aria-label="Illustration of a budget summary">
-          <div class="floating-stamp">small steps,<br><em>big freedom.</em></div>
-          <div class="mock-card"><div class="mock-top"><span class="mock-label">Your monthly picture</span><span class="mock-circle">↗</span></div><small>Available to spend</small><strong>₱12,480.00</strong><div class="mock-divider"></div><div class="mock-row"><span>Income</span><b>₱25,000</b></div><div class="mock-row"><span>Expenses</span><b>₱12,520</b></div><div class="mock-pills"><span>Food & drinks</span><span>Shopping</span><span>Travel</span></div></div>
-          <span class="decor-asterisk" aria-hidden="true">✳</span>
-        </div>
-      </div>
-      <div class="story-band"><div class="wrap band-inner"><span>MORE CLARITY</span><span class="band-star">✳</span><span>MORE POSSIBILITIES</span><span class="band-star">✳</span><span>MORE YOU</span></div></div>
-      <section class="features wrap"><div class="section-heading"><span class="eyebrow">The little things add up</span><h2>Good with money.<br><em>Good for living.</em></h2><p>Everything you need, nothing you don't.</p></div>
-        <div class="feature-grid"><article class="feature"><span class="feature-icon">◈</span><h3>See where it goes</h3><p>Quickly record income and expenses and get a clearer picture of your everyday spending.</p><span class="feature-number">01 / OVERVIEW</span></article><article class="feature"><span class="feature-icon">◎</span><h3>Find your rhythm</h3><p>Set a monthly budget, notice patterns, and build confidence one transaction at a time.</p><span class="feature-number">02 / TRANSACTIONS</span></article><article class="feature"><span class="feature-icon">✳</span><h3>Dream a little bigger</h3><p>Build a travel budget and check real exchange rates before you pack your bags.</p><span class="feature-number">03 / PLAN A TRIP</span></article></div>
-      </section>
-      <section class="closing-cta"><div class="wrap cta-inner"><div><span class="eyebrow">Your next chapter starts here</span><h2>A simpler way to<br><em>make things happen.</em></h2><p>For the essentials, the occasional treat, and that trip you've been thinking about.</p></div><button type="button" class="button primary" id="cta-start">Let's get started ↗</button></div></section>
-    </section>
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-lg bg-surface-container-low text-primary hover:bg-surface-container hover:text-on-surface transition-all font-label-md text-label-md shadow-sm" onclick="openBudgetModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Set Budget</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary-container hover:bg-primary transition-all font-label-md text-label-md shadow-sm" onclick="openTransactionModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Transaction</span>
+</button>
+</div>
+</section>
+<!-- Top 3 Key Metrics Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-space-lg mb-space-xl">
+<!-- Metric 1: Available Balance -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-on-tertiary-container text-on-tertiary-fixed font-label-sm text-label-sm" id="overview-balance-badge">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                  Current balance
+                </span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">Available Balance</span>
+<div class="flex items-baseline gap-1.5 mb-space-xs">
+<span class="font-numeric-currency text-numeric-currency text-on-surface" id="overview-balance">₱0.00</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">PHP</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Income minus expenses across all dates</p>
+</div>
+</div>
+<!-- Metric 2: Total Income -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[20px]">arrow_downward_alt</span>
+</div>
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-on-tertiary-container text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">north_east</span>
+                  Income this month
+                </span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">Total Income</span>
+<div class="flex items-baseline gap-1.5 mb-space-xs">
+<span class="font-numeric-currency text-numeric-currency text-on-surface" id="overview-income">₱0.00</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">PHP</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="overview-income-count">0 inflows recorded this month</p>
+</div>
+</div>
+<!-- Metric 3: Total Expenses -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5">
+<div class="flex items-start justify-between gap-space-sm mb-space-md">
+<div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+</div>
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+                  Spent this month
+                </span>
+</div>
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant block mb-1">Total Expenses</span>
+<div class="flex items-baseline gap-1.5 mb-space-xs">
+<span class="font-numeric-currency text-numeric-currency text-on-surface" id="overview-expenses">₱0.00</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">PHP</span>
+</div>
+<p class="font-body-sm text-body-sm text-tertiary font-medium" id="overview-expenses-sub"></p>
+</div>
+</div>
+</section>
+<!-- Middle Section: Two Column Grid -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- Left Column: Monthly Budget (7 cols) -->
+<div class="lg:col-span-7 p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-lg">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Monthly Budget</h2>
+</div>
+<button class="font-label-md text-label-md text-primary hover:text-on-surface transition-colors flex items-center gap-0.5" onclick="openBudgetModal()" type="button">
+                    Edit Budget
+                    <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-space-xs mb-space-sm">
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-on-surface" id="budget-spent">₱0</span>
+<span class="font-body-md text-body-md text-on-surface-variant" id="budget-limit-label">spent of —</span>
+</div>
+<span class="font-label-lg text-label-lg font-semibold text-primary" id="budget-percent">0%</span>
+</div>
+<!-- Progress Bar Container -->
+<div class="w-full bg-surface-container h-3.5 rounded-full overflow-hidden mb-space-md p-0.5">
+<div class="bg-primary-container h-full rounded-full transition-all duration-700 ease-out" id="budget-progress-bar" style="width: 0%"></div>
+</div>
+<!-- Meta Context -->
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant mb-space-lg">
+<span id="budget-cycle"></span>
+<span class="font-semibold text-tertiary" id="budget-buffer-meta">₱0.00 buffer left</span>
+</div>
+</div>
+<!-- Light Sage Info Box -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md p-space-md rounded-xl bg-surface-container-low text-on-surface">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Remaining</span>
+<span class="font-headline-sm text-headline-sm text-on-surface" id="budget-remaining">₱0.00</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant"><span id="budget-days-left"></span></span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm sm:pl-space-md">
+<div class="w-9 h-9 rounded-lg bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">energy_savings_leaf</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Daily Budget Estimate</span>
+<span class="font-headline-sm text-headline-sm text-primary" id="budget-daily">—</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Based on remaining monthly budget</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Expenses by Category (5 cols) -->
+<div class="lg:col-span-5 p-space-lg rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Expenses by Category</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="category-bucket-count">0 active buckets</span>
+</div>
+<!-- Donut Graphic & Center Metric Container -->
+<div class="flex items-center justify-center py-space-sm">
+<div class="relative w-44 h-44 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" id="category-donut-svg" viewbox="0 0 160 160">
+<circle class="text-surface-container" cx="80" cy="80" fill="transparent" r="62" stroke="currentColor" stroke-width="15"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total</span>
+<span class="font-headline-md text-headline-md text-on-surface font-semibold tracking-tight" id="donut-total">₱0</span>
+<span class="font-label-sm text-label-sm text-tertiary">This month</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Legend and Bucket Breakdown -->
+<div class="space-y-space-xs mt-space-sm pt-space-xs" id="category-legend"></div>
+</div>
+</section>
+<!-- Bottom Section: Recent Transactions -->
+<section class="rounded-xl bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs mb-space-md">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Recent Transactions</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Your latest recorded income and expenses</p>
+</div>
+<button class="inline-flex items-center gap-1 font-label-md text-label-md text-primary hover:text-on-surface transition-colors" onclick="navigateTo('transactions')" type="button">
+<span>View all in Transactions</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="space-y-space-xs" id="overview-recent-list"></div>
+</section>
+</div>
+<!-- ==================== VIEW 2: TRANSACTIONS ==================== -->
+<div class="view-section hidden fade-in" id="view-transactions">
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+<div class="flex flex-col space-y-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Ledger &amp; Cashflow</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mindful Tracking</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">Transactions</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                Review, filter, and manage every inflow and outflow. Changes automatically update your Overview balance.
+              </p>
+</div>
+<button class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary-container hover:bg-primary transition-all font-label-md text-label-md shadow-sm self-start md:self-auto" onclick="openTransactionModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add Transaction</span>
+</button>
+</section>
+<!-- Filters & Search Bar -->
+<section class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm mb-space-lg flex flex-col md:flex-row items-stretch md:items-center justify-between gap-space-md">
+<!-- Filter Pills -->
+<div class="flex items-center gap-space-xs bg-surface-container-low p-1 rounded-full self-start">
+<button class="tx-filter-pill px-space-md py-1.5 rounded-full font-label-md text-label-md transition-colors bg-primary-container text-on-primary-container" data-filter="all" onclick="setTxFilter('all')" type="button">All</button>
+<button class="tx-filter-pill px-space-md py-1.5 rounded-full font-label-md text-label-md transition-colors text-on-surface-variant hover:text-on-surface" data-filter="income" onclick="setTxFilter('income')" type="button">Income</button>
+<button class="tx-filter-pill px-space-md py-1.5 rounded-full font-label-md text-label-md transition-colors text-on-surface-variant hover:text-on-surface" data-filter="expense" onclick="setTxFilter('expense')" type="button">Expenses</button>
+</div>
+<!-- Search & Month Selector -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm flex-1 md:max-w-lg justify-end">
+<div class="relative flex-1">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full pl-9 pr-3 py-2 rounded-lg bg-surface-container-low border-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/40" id="tx-search-input" oninput="renderTransactions()" placeholder="Search description or category..." type="text"/>
+</div>
+<select class="px-3 py-2 rounded-lg bg-surface-container-low border-0 text-body-sm text-on-surface focus:ring-2 focus:ring-primary/40" id="tx-month-select" onchange="renderTransactions()">
+<option value="all">All Months</option>
 
-    <section id="view-overview" class="view dashboard wrap" aria-label="Overview" hidden>
-      <div class="page-heading"><div><span class="eyebrow">Welcome back</span><h1>My overview<span class="accent-dot">.</span></h1><p>A clear view of what you've earned, spent, and saved.</p></div><button class="button primary" data-action="new-transaction">+ Add transaction</button></div>
-      <div class="summary-grid"><article class="stat-card"><span>Available balance</span><strong id="stat-balance">₱0.00</strong><small>Based on your recorded transactions</small></article><article class="stat-card"><span>Total income</span><strong id="stat-income">₱0.00</strong><small>All recorded income</small></article><article class="stat-card"><span>Total expenses</span><strong id="stat-expense">₱0.00</strong><small>All recorded expenses</small></article></div>
-      <div class="dashboard-grid"><article class="panel"><div class="panel-top"><div><span class="eyebrow">This month</span><h2>Monthly budget</h2></div><button class="text-button" id="edit-budget">Set budget ↗</button></div><div class="budget-row"><strong id="budget-spent">₱0</strong><span id="budget-cap">of ₱0 budget</span></div><div class="progress"><div id="budget-progress"></div></div><p id="budget-hint" class="muted">Set a budget to start tracking progress.</p></article>
-        <article class="panel"><div class="panel-top"><div><span class="eyebrow">Your spending</span><h2>By category</h2></div></div><div id="category-bars" class="category-bars empty-space">No expenses yet.</div></article></div>
-      <article class="panel recent-panel"><div class="panel-top"><div><span class="eyebrow">The latest</span><h2>Recent transactions</h2></div><button class="text-button" data-view="transactions">View all ↗</button></div><div id="recent-list" class="transaction-list empty-space">No transactions yet.</div></article>
-    </section>
-
-    <section id="view-transactions" class="view dashboard wrap" aria-label="Transactions" hidden>
-      <div class="page-heading"><div><span class="eyebrow">Every peso counts</span><h1>Transactions<span class="accent-dot">.</span></h1><p>Your spending story, all in one place.</p></div><button class="button primary" data-action="new-transaction">+ Add transaction</button></div>
-      <div class="panel"><div class="filters"><label class="search-field"><span class="visually-hidden">Search transactions</span><input id="transaction-search" type="search" placeholder="Search by category or note"></label><label class="select-field"><span class="visually-hidden">Filter type</span><select id="transaction-filter"><option value="all">All transactions</option><option value="income">Income</option><option value="expense">Expenses</option></select></label></div><div id="transaction-list" class="transaction-list empty-space">No transactions yet. Add your first one!</div></div>
-    </section>
-
-    <section id="view-trips" class="view dashboard wrap" aria-label="Plan a Trip" hidden>
-      <div class="page-heading"><div><span class="eyebrow">Save for somewhere special</span><h1>Plan a trip<span class="accent-dot">.</span></h1><p>Give your travel dreams a practical starting point.</p></div><button class="button primary" data-action="new-trip">+ New trip</button></div>
-      <div class="trip-layout"><article class="panel"><div class="panel-top"><div><span class="eyebrow">Your adventures</span><h2>Upcoming trips</h2></div></div><div id="trip-list" class="trip-grid empty-space">No trips planned yet.</div></article>
-        <article class="panel converter"><span class="eyebrow">Frankfurter Exchange Rates API</span><h2>Currency converter</h2><p class="muted">Estimate the value of your budget abroad.</p><form id="currency-form"><label>Amount<input id="currency-amount" type="number" step="0.01" min="0.01" value="1000" required></label><div class="currency-fields"><label>From<select id="currency-from"><option value="PHP">PHP · Peso</option><option value="USD">USD · Dollar</option><option value="EUR">EUR · Euro</option><option value="JPY">JPY · Yen</option><option value="SGD">SGD · Dollar</option><option value="KRW">KRW · Won</option><option value="THB">THB · Baht</option><option value="MYR">MYR · Ringgit</option><option value="AUD">AUD · Dollar</option><option value="GBP">GBP · Pound</option></select></label><label>To<select id="currency-to"><option value="JPY">JPY · Yen</option><option value="USD">USD · Dollar</option><option value="EUR">EUR · Euro</option><option value="PHP">PHP · Peso</option><option value="SGD">SGD · Dollar</option><option value="KRW">KRW · Won</option><option value="THB">THB · Baht</option><option value="MYR">MYR · Ringgit</option><option value="AUD">AUD · Dollar</option><option value="GBP">GBP · Pound</option></select></label></div><button class="button primary full" type="submit">Convert currency ↗</button></form><div id="currency-output" class="currency-result" aria-live="polite"><span class="muted">Choose currencies and convert to see the latest reference rate.</span></div><small class="muted">Indicative reference rates only; actual card or exchange fees may differ.</small></article></div>
-    </section>
-  </main>
-
-  <footer class="footer"><div class="wrap footer-inner"><span class="footer-brand">laan<span>.</span></span><span>Small steps. Big possibilities.</span><span>Made with intention · © <span id="year"></span></span></div></footer>
-
-  <div id="modal-backdrop" class="modal-backdrop" hidden>
-    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button id="modal-close" class="close-button" type="button" aria-label="Close dialog">×</button><div id="modal-content"></div></div>
-  </div>
-  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-</body>
-</html>
+</select>
+</div>
+</section>
+<!-- Transactions Table -->
+<section class="rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="transaction-table" role="table" aria-label="Transactions">
+<thead>
+<tr class="border-b border-surface-container text-label-sm text-on-surface-variant uppercase tracking-wider">
+<th class="py-3.5 px-space-lg font-semibold">Description</th>
+<th class="py-3.5 px-space-md font-semibold">Category</th>
+<th class="py-3.5 px-space-md font-semibold">Date</th>
+<th class="py-3.5 px-space-md font-semibold text-right">Amount</th>
+<th class="py-3.5 px-space-lg font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody role="rowgroup" class="divide-y divide-surface-container/60" id="tx-table-body"></tbody>
+</table>
+</div>
+<div class="hidden py-12 text-center" id="tx-empty-state">
+<span class="material-symbols-outlined text-[40px] text-outline mb-2">receipt_long</span>
+<p class="font-body-md text-on-surface-variant">No transactions match your current filters.</p>
+</div>
+</section>
+</div>
+<!-- ==================== VIEW 3: PLAN A TRIP ==================== -->
+<div class="view-section hidden fade-in" id="view-plan-a-trip">
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+<div class="flex flex-col space-y-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary font-semibold">Intentional Travel</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Multi-Currency Planner</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface tracking-tight">Plan a Trip</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                Estimate travel costs in local currencies using Frankfurter reference rates.
+              </p>
+</div>
+<button class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-lg bg-primary-container text-on-primary-container hover:bg-primary transition-all font-label-md text-label-md shadow-sm self-start md:self-auto" onclick="openTripModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>New Trip</span>
+</button>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl">
+<!-- Left Column: Currency Converter (5 cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-lg">
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[20px] text-primary">currency_exchange</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Currency Converter</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-on-tertiary-container text-on-tertiary-fixed font-label-sm text-label-sm" id="fx-status-badge">Frankfurter</span>
+</div>
+<div class="space-y-space-md">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Amount</label>
+<input class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border-0 font-headline-sm text-on-surface focus:ring-2 focus:ring-primary/40" id="fx-amount" min="0" oninput="updateConverter()" step="0.01" type="number" value="10000"/>
+</div>
+<div class="grid grid-cols-[1fr_auto_1fr] items-end gap-space-sm" id="fx-currency-grid">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">From</label>
+<select class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border-0 font-label-md text-on-surface focus:ring-2 focus:ring-primary/40" id="fx-from" onchange="updateConverter()">
+<option selected="" value="JPY">JPY (¥)</option>
+<option value="PHP">PHP (₱)</option>
+<option value="USD">USD ($)</option>
+<option value="EUR">EUR (€)</option>
+<option value="SGD">SGD (S$)</option>
+<option value="THB">THB (฿)</option>
+<option value="KRW">KRW (₩)</option>
+</select>
+</div>
+<button class="w-10 h-10 rounded-lg bg-surface-container-low hover:bg-surface-container flex items-center justify-center text-primary transition-colors" onclick="swapCurrencies()" title="Swap currencies" type="button">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+</button>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">To</label>
+<select class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border-0 font-label-md text-on-surface focus:ring-2 focus:ring-primary/40" id="fx-to" onchange="updateConverter()">
+<option selected="" value="PHP">PHP (₱)</option>
+<option value="JPY">JPY (¥)</option>
+<option value="USD">USD ($)</option>
+<option value="EUR">EUR (€)</option>
+<option value="SGD">SGD (S$)</option>
+<option value="THB">THB (฿)</option>
+<option value="KRW">KRW (₩)</option>
+</select>
+</div>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Converted Value</span>
+<div class="font-headline-lg text-headline-lg text-primary" id="fx-result">—</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1" id="fx-rate-info">Loading rates…</div>
+</div>
+<button class="w-full inline-flex items-center justify-center gap-space-xs px-space-md py-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-primary font-label-md text-label-md transition-colors" onclick="fetchLiveRates()" type="button">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+<span>Refresh exchange rates</span>
+</button>
+</div>
+</div>
+<!-- Saved Trips -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Saved Trips</h3>
+<div class="space-y-space-sm" id="saved-trips-list"></div>
+</div>
+</div>
+<!-- Right Column: Active Trip & Planned Expenses Ledger (7 cols) -->
+<div class="lg:col-span-7"><div id="trip-empty" class="p-space-lg rounded-xl bg-surface-container-lowest">No trips yet. Create a trip to start planning.</div><div id="trip-details" class="flex flex-col gap-space-lg" hidden>
+<!-- Active Trip Summary Card -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm mb-space-lg">
+<div>
+<div class="flex items-center gap-space-xs mb-1">
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">Active Trip</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="active-trip-date"></span>
+</div>
+<button type="button" onclick="deleteTrip()" class="text-error text-label-sm float-right">Delete trip</button><h2 class="font-headline-lg text-headline-lg text-on-surface" id="active-trip-name"></h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="active-trip-dest"></p>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div class="p-space-md rounded-xl bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Target Budget</span>
+<span class="font-headline-sm text-headline-sm text-on-surface" id="trip-target-budget">₱0.00</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Estimated Total</span>
+<span class="font-headline-sm text-headline-sm text-primary" id="trip-estimated-total">₱0.00</span>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low">
+<span class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Remaining Buffer</span>
+<span class="font-headline-sm text-headline-sm text-tertiary" id="trip-remaining-buffer">₱0.00</span>
+</div>
+</div>
+</div>
+<!-- Planned Expenses Ledger -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest shadow-sm">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Planned Expenses Ledger</h3>
+<!-- Add Expense Form -->
+<form class="grid grid-cols-1 sm:grid-cols-12 gap-space-sm mb-space-lg p-space-md rounded-xl bg-surface-container-low" onsubmit="addTripExpense(event)">
+<div class="sm:col-span-3">
+<select class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border-0 text-body-sm text-on-surface focus:ring-2 focus:ring-primary/40" id="trip-exp-cat">
+<option value="Flights">Flights</option>
+<option value="Lodging">Lodging</option>
+<option value="Food">Food</option>
+<option value="Transport">Transport</option>
+<option value="Activities">Activities</option>
+</select>
+</div>
+<div class="sm:col-span-4">
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/40" id="trip-exp-desc" placeholder="Expense description" required="" type="text"/>
+</div>
+<div class="sm:col-span-3">
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border-0 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:ring-2 focus:ring-primary/40" id="trip-exp-amount" min="0.01" placeholder="Amount (Local)" required="" step="0.01" type="number"/>
+</div>
+<div class="sm:col-span-2">
+<button class="w-full h-full py-2 px-3 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md transition-colors" type="submit">Add</button>
+</div>
+</form>
+<!-- Ledger List -->
+<div class="space-y-space-xs" id="trip-expenses-list"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="shared-footer"><span>© Laan · Every peso has a purpose.</span><span>Currency data by Frankfurter.</span></footer><!-- ==================== MODALS ==================== -->
+<!-- Add / Edit Transaction Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-4" id="modal-transaction">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl w-full max-w-md p-space-lg fade-in">
+<div class="flex items-center justify-between mb-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="tx-modal-title">Add Transaction</h3>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="closeTransactionModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="space-y-space-md" id="tx-form" onsubmit="saveTransaction(event)">
+<input id="tx-edit-id" type="hidden"/>
+<!-- Type Toggle -->
+<div class="grid grid-cols-2 gap-space-xs p-1 rounded-lg bg-surface-container-low">
+<button class="py-2 rounded-md font-label-md text-label-md transition-colors bg-surface-container-lowest text-on-surface shadow-sm" id="btn-type-expense" onclick="setTxModalType('expense')" type="button">Expense</button>
+<button class="py-2 rounded-md font-label-md text-label-md transition-colors text-on-surface-variant" id="btn-type-income" onclick="setTxModalType('income')" type="button">Income</button>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Amount (PHP)</label>
+<input class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border-0 text-body-md text-on-surface focus:ring-2 focus:ring-primary/40" id="tx-amount" min="0.01" placeholder="0.00" required="" step="0.01" type="number"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Category</label>
+<select class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border-0 text-body-md text-on-surface focus:ring-2 focus:ring-primary/40" id="tx-category">
+<option value="Groceries &amp; Food">Groceries &amp; Food</option>
+<option value="Housing &amp; Utilities">Housing &amp; Utilities</option>
+<option value="Transport">Transport</option>
+<option value="Leisure &amp; Self-care">Leisure &amp; Self-care</option>
+<option value="Freelance Income">Freelance Income</option>
+<option value="Salary &amp; Retainer">Salary &amp; Retainer</option><option value="Allowance">Allowance</option><option value="Other">Other</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Description</label>
+<input class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border-0 text-body-md text-on-surface focus:ring-2 focus:ring-primary/40" id="tx-desc" placeholder="e.g., Robinsons Supermarket" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Date</label>
+<input class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border-0 text-body-md text-on-surface focus:ring-2 focus:ring-primary/40" id="tx-date" required="" type="date"/>
+</div>
+<div class="flex justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md" onclick="closeTransactionModal()" type="button">Cancel</button>
+<button class="px-space-lg py-2 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md" type="submit">Save</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Edit Monthly Budget Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-4" id="modal-budget">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl w-full max-w-sm p-space-lg fade-in">
+<div class="flex items-center justify-between mb-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Edit Monthly Budget</h3>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="closeBudgetModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="space-y-space-md" onsubmit="saveBudget(event)">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Monthly Limit (PHP)</label>
+<input class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border-0 text-headline-sm text-on-surface focus:ring-2 focus:ring-primary/40" id="budget-limit-input" min="0.01" required="" step="0.01" type="number"/>
+</div>
+<div class="flex justify-end gap-space-sm">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md" onclick="closeBudgetModal()" type="button">Cancel</button>
+<button class="px-space-lg py-2 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md" type="submit">Update Limit</button>
+</div>
+</form>
+</div>
+</div>
+<!-- New Trip Modal -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm p-4" id="modal-trip">
+<div class="bg-surface-container-lowest rounded-xl shadow-xl w-full max-w-md p-space-lg fade-in">
+<div class="flex items-center justify-between mb-space-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Create New Trip</h3>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="closeTripModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="space-y-space-md" onsubmit="saveNewTrip(event)">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Trip Name</label>
+<input class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border-0 text-body-md text-on-surface focus:ring-2 focus:ring-primary/40" id="new-trip-name" placeholder="e.g., Seoul Spring Blossom" required="" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Destination</label>
+<input class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border-0 text-body-md text-on-surface focus:ring-2 focus:ring-primary/40" id="new-trip-dest" placeholder="Seoul, South Korea" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Travel Date</label>
+<input class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border-0 text-body-md text-on-surface focus:ring-2 focus:ring-primary/40" id="new-trip-date" placeholder="Apr 10 – 16, 2026" required="" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Currency</label>
+<select class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border-0 text-body-md text-on-surface focus:ring-2 focus:ring-primary/40" id="new-trip-currency"><option value="PHP">PHP (₱)</option>
+<option value="JPY">JPY (¥)</option>
+<option value="THB">THB (฿)</option>
+<option value="SGD">SGD (S$)</option>
+<option value="KRW">KRW (₩)</option>
+<option value="USD">USD ($)</option>
+<option value="EUR">EUR (€)</option>
+</select>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-1">Target Budget (PHP)</label>
+<input class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low border-0 text-body-md text-on-surface focus:ring-2 focus:ring-primary/40" id="new-trip-budget" min="0.01" placeholder="60000" required="" step="0.01" type="number"/>
+</div>
+</div>
+<div class="flex justify-end gap-space-sm pt-space-xs">
+<button class="px-space-md py-2 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-md text-label-md" onclick="closeTripModal()" type="button">Cancel</button>
+<button class="px-space-lg py-2 rounded-lg bg-primary-container text-on-primary-container hover:bg-primary font-label-md text-label-md" type="submit">Create Trip</button>
+</div>
+</form>
+</div>
+</div>
+<dialog id="auth-dialog" aria-labelledby="auth-title"><section class="auth-card"><button type="button" id="close-auth" class="close-auth" aria-label="Close login or signup">×</button><div class="modal-brand"><img src="/assets/laan-logo.png" alt=""><span>Laan</span></div><h2 id="auth-title">Welcome back</h2><p id="auth-subtitle">Sign in to manage your personal budget.</p><form id="auth-form"><div id="name-field" hidden><label for="name">Name</label><input id="name" autocomplete="name" maxlength="100"></div><label for="email">Email address</label><input id="email" type="email" autocomplete="email" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required maxlength="128"><div id="confirm-field" hidden><label for="confirm-password">Confirm password</label><input id="confirm-password" type="password" autocomplete="new-password" maxlength="128"></div><p id="auth-message" role="status"></p><button class="primary" type="submit" id="submit">Sign in</button></form><p class="switch"><span id="switch-label">New to Laan?</span> <button type="button" id="switch">Create an account</button></p></section></dialog><dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-description"><form method="dialog" class="delete-card"><div class="delete-icon" aria-hidden="true"><span class="material-symbols-outlined">delete_outline</span></div><h2 id="delete-title">Delete trip?</h2><p id="delete-description"></p><div class="delete-actions"><button type="submit" value="cancel" class="delete-cancel" autofocus>Cancel</button><button type="submit" value="delete" class="delete-confirm" id="delete-confirm-button">Delete trip</button></div></form></dialog><script src="/js/app.js"></script><script src="/js/auth.js"></script><script src="/js/home.js"></script></body></html>
