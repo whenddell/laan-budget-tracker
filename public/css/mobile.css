@@ -1,135 +1,542 @@
 /* Mobile-first refinements; desktop layout stays unchanged. */
-#main-nav .mobile-nav-icon { display:none; }
+#main-nav .mobile-nav-icon {
+  display: none;
+}
 @media (max-width: 700px) {
-  html { scroll-padding-top: 86px; }
-  body { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
-  #shared-header { background:#faf9f6; backdrop-filter:none; }
-  #shared-header .topbar-inner { display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between; min-height:76px; gap:8px!important; padding:12px 16px!important; }
-  #shared-header .brand { gap:8px; min-width:0; flex:1 1 auto; }
-  #shared-header .brand img { width:36px; height:36px; flex:none; }
-  #shared-header .brand strong { font-size:22px; line-height:1.1; }
-  #shared-header .brand small { display:block; font-size:10px; line-height:1.35; white-space:normal; }
-  #account-actions { flex:none; gap:5px; min-height:44px; }
-  #account-actions .quiet { padding:8px 4px; font-size:13px; min-height:44px; }
-  #account-actions .primary { padding:10px 12px; font-size:13px; min-height:44px; }
-  #account-actions .profile-avatar { width:30px; height:30px; font-size:17px; }
-  #account-actions .account-placeholder { width:80px; }
-  #main-nav { position:fixed; inset:auto 0 0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:100%; gap:4px!important; border-radius:0; background:#faf9f6; border-top:1px solid #dfe5dc; padding:8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); box-shadow:0 -6px 24px #365b500b; z-index:45; }
-  #main-nav a { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-width:0; min-height:54px; padding:5px 2px!important; font-size:11px!important; line-height:1.2; font-weight:700; border-radius:12px; }
-  #main-nav .mobile-nav-icon { display:block; font-size:22px; line-height:1; }
-  #main-nav a[aria-current=page] { background:#e1ebe2; color:#365b50; }
-  #dashboard-view > div { padding:24px 16px!important; }
-  #dashboard-view .view-section { min-width:0; }
-  #dashboard-view .view-section > section:first-child { margin-bottom:24px; gap:16px; }
-  #dashboard-view .view-section h1 { font-size:clamp(27px,8vw,34px); line-height:1.18; overflow-wrap:anywhere; }
-  #dashboard-view .view-section > section:first-child p { font-size:14px; line-height:1.65; }
-  #dashboard-view .view-section > section:first-child button { min-height:46px; font-size:13px; justify-content:center; }
-  #view-overview > section:first-child > div:last-child { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.35fr); gap:10px; }
-  #view-overview > section:first-child > div:last-child button { padding:10px 8px; white-space:normal; }
-  #dashboard-view .view-section .p-space-lg { padding:16px; }
-  #dashboard-view .view-section .gap-space-lg { gap:16px; }
-  #dashboard-view .view-section .mb-space-xl { margin-bottom:24px; }
-  #dashboard-view .view-section .grid > * { min-width:0; }
-  #dashboard-view .view-section .text-numeric-currency { font-size:clamp(21px,6.5vw,29px); line-height:1.3; overflow-wrap:anywhere; }
-  #budget-spent,#budget-remaining,#budget-daily,#trip-target-budget,#trip-estimated-total,#trip-remaining-buffer,#fx-result { overflow-wrap:anywhere; }
-  #budget-spent { font-size:24px; }
-  #category-legend > div { gap:10px; }
-  #category-legend > div > div:first-child { min-width:0; overflow-wrap:anywhere; }
-  #category-legend > div > div:last-child { flex:none; }
-  #category-legend .rounded-full { flex:none; }
+  html {
+    scroll-padding-top: 86px;
+  }
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  #shared-header {
+    background: #faf9f6;
+    backdrop-filter: none;
+  }
+  #shared-header .topbar-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 76px;
+    gap: 8px !important;
+    padding: 12px 16px !important;
+  }
+  #shared-header .brand {
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  #shared-header .brand img {
+    width: 36px;
+    height: 36px;
+    flex: none;
+  }
+  #shared-header .brand strong {
+    font-size: 22px;
+    line-height: 1.1;
+  }
+  #shared-header .brand small {
+    display: block;
+    font-size: 10px;
+    line-height: 1.35;
+    white-space: normal;
+  }
+  #account-actions {
+    flex: none;
+    gap: 5px;
+    min-height: 44px;
+  }
+  #account-actions .quiet {
+    padding: 8px 4px;
+    font-size: 13px;
+    min-height: 44px;
+  }
+  #account-actions .primary {
+    padding: 10px 12px;
+    font-size: 13px;
+    min-height: 44px;
+  }
+  #account-actions .profile-avatar {
+    width: 30px;
+    height: 30px;
+    font-size: 17px;
+  }
+  #account-actions .account-placeholder {
+    width: 80px;
+  }
+  #main-nav {
+    position: fixed;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px !important;
+    border-radius: 0;
+    background: #faf9f6;
+    border-top: 1px solid #dfe5dc;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -6px 24px #365b500b;
+    z-index: 45;
+  }
+  #main-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 54px;
+    padding: 5px 2px !important;
+    font-size: 11px !important;
+    line-height: 1.2;
+    font-weight: 700;
+    border-radius: 12px;
+  }
+  #main-nav .mobile-nav-icon {
+    display: block;
+    font-size: 22px;
+    line-height: 1;
+  }
+  #main-nav a[aria-current='page'] {
+    background: #e1ebe2;
+    color: #365b50;
+  }
+  #dashboard-view > div {
+    padding: 24px 16px !important;
+  }
+  #dashboard-view .view-section {
+    min-width: 0;
+  }
+  #dashboard-view .view-section > section:first-child {
+    margin-bottom: 24px;
+    gap: 16px;
+  }
+  #dashboard-view .view-section h1 {
+    font-size: clamp(27px, 8vw, 34px);
+    line-height: 1.18;
+    overflow-wrap: anywhere;
+  }
+  #dashboard-view .view-section > section:first-child p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  #dashboard-view .view-section > section:first-child button {
+    min-height: 46px;
+    font-size: 13px;
+    justify-content: center;
+  }
+  #view-overview > section:first-child > div:last-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    gap: 10px;
+  }
+  #view-overview > section:first-child > div:last-child button {
+    padding: 10px 8px;
+    white-space: normal;
+  }
+  #dashboard-view .view-section .p-space-lg {
+    padding: 16px;
+  }
+  #dashboard-view .view-section .gap-space-lg {
+    gap: 16px;
+  }
+  #dashboard-view .view-section .mb-space-xl {
+    margin-bottom: 24px;
+  }
+  #dashboard-view .view-section .grid > * {
+    min-width: 0;
+  }
+  #dashboard-view .view-section .text-numeric-currency {
+    font-size: clamp(21px, 6.5vw, 29px);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  #budget-spent,
+  #budget-remaining,
+  #budget-daily,
+  #trip-target-budget,
+  #trip-estimated-total,
+  #trip-remaining-buffer,
+  #fx-result {
+    overflow-wrap: anywhere;
+  }
+  #budget-spent {
+    font-size: 24px;
+  }
+  #category-legend > div {
+    gap: 10px;
+  }
+  #category-legend > div > div:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  #category-legend > div > div:last-child {
+    flex: none;
+  }
+  #category-legend .rounded-full {
+    flex: none;
+  }
   /* Recent transactions: full-width title and amount on a separate line below. */
-  #overview-recent-list .recent-row { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; padding:14px 0; border-bottom:1px solid #e8ebe4; border-radius:0; }
-  #overview-recent-list .recent-row:last-child { border-bottom:0; }
-  .recent-row > div:first-child { gap:12px; min-width:0; }
-  .recent-row > div:first-child > div:first-child { flex:none; width:40px; height:40px; }
-  .recent-row > div:first-child > div:last-child { min-width:0; overflow-wrap:anywhere; }
-  .recent-row > div:last-child { align-items:flex-start; padding-left:52px; min-width:0; }
-  .recent-row > div:last-child > span:first-child { font-size:17px; line-height:1.35; overflow-wrap:anywhere; max-width:100%; }
-  .recent-row > div:last-child > span:last-child { font-size:11px; line-height:1.4; }
+  #overview-recent-list .recent-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e8ebe4;
+    border-radius: 0;
+  }
+  #overview-recent-list .recent-row:last-child {
+    border-bottom: 0;
+  }
+  .recent-row > div:first-child {
+    gap: 12px;
+    min-width: 0;
+  }
+  .recent-row > div:first-child > div:first-child {
+    flex: none;
+    width: 40px;
+    height: 40px;
+  }
+  .recent-row > div:first-child > div:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .recent-row > div:last-child {
+    align-items: flex-start;
+    padding-left: 52px;
+    min-width: 0;
+  }
+  .recent-row > div:last-child > span:first-child {
+    font-size: 17px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .recent-row > div:last-child > span:last-child {
+    font-size: 11px;
+    line-height: 1.4;
+  }
   /* Ledger: preserve every column as a readable mobile card; no sideways scroll. */
-  #transaction-table { display:block; width:100%; }
-  #transaction-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-  #transaction-table tbody { display:block; }
-  #transaction-table .transaction-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 12px; padding:16px; border-bottom:1px solid #e8ebe4; }
-  #transaction-table .transaction-row:last-child { border-bottom:0; }
-  #transaction-table td { display:block; padding:0; min-width:0; text-align:left; overflow-wrap:anywhere; }
-  #transaction-table td:nth-child(1) { grid-column:1/-1; grid-row:1; }
-  #transaction-table td:nth-child(1) > div { gap:10px; }
-  #transaction-table td:nth-child(1) span:last-child { font-size:15px; }
-  #transaction-table td:nth-child(2) { grid-column:1/-1; grid-row:2; padding-left:46px; }
-  #transaction-table td:nth-child(2) span { display:inline-block; white-space:normal; background:transparent; padding:0; font-size:12px; line-height:1.4; }
-  #transaction-table td:nth-child(3) { grid-column:1/-1; grid-row:3; padding-left:46px; font-size:12px; }
-  #transaction-table td:nth-child(4) { grid-column:1; grid-row:4; padding-left:46px; align-self:center; font-size:16px; line-height:1.4; font-weight:700; }
-  #transaction-table td:nth-child(5) { grid-column:2; grid-row:4; align-self:center; }
-  #transaction-table td:nth-child(5) button { min-width:44px; min-height:44px; display:inline-grid; place-items:center; }
-  #view-transactions .tx-filter-pill { min-height:42px; padding:8px 12px; font-size:13px; }
-  #dashboard-view input:not([type=hidden]), #dashboard-view select, #auth-dialog input, [id^=modal-] input:not([type=hidden]), [id^=modal-] select { min-height:46px; font-size:16px; max-width:100%; }
-  #fx-status-badge { white-space:nowrap; flex:none; font-size:10px; padding:4px 7px; }
-  #view-plan-a-trip h2 { font-size:17px; line-height:1.3; }
-  #fx-currency-grid { grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr); gap:8px; }
-  #fx-currency-grid > div { min-width:0; }
-  #fx-currency-grid select { font-size:16px; padding-left:8px; }
-  #fx-currency-grid button { height:46px; width:44px; }
-  #fx-result { font-size:clamp(21px,6.8vw,28px); line-height:1.3; }
-  #view-plan-a-trip form button, #view-plan-a-trip button[onclick="fetchLiveRates()"] { min-height:44px; }
-  #trip-expenses-list .trip-expense-row { display:grid; gap:10px; padding:12px 0; border-bottom:1px solid #e8ebe4; }
-  .trip-expense-row > div:first-child { flex-wrap:wrap; min-width:0; overflow-wrap:anywhere; }
-  .trip-expense-row > div:last-child { justify-content:space-between; }
-  .trip-expense-row > div:last-child > div { text-align:left; min-width:0; overflow-wrap:anywhere; }
-  .trip-expense-row button { min-width:44px; min-height:44px; }
-  #active-trip-name,#active-trip-dest,#saved-trips-list button { overflow-wrap:anywhere; }
-  [id^=modal-] { padding:12px!important; }
-  [id^=modal-] > div { max-height:calc(100dvh - 24px); overflow-y:auto; padding:20px; }
-  [id^=modal-] button { min-height:44px; }
-  #auth-dialog { max-height:calc(100dvh - 24px); width:calc(100% - 24px); }
-  #home-view { padding-inline:20px; }
-  #home-view .hero h1 { font-size:clamp(38px,11vw,56px); }
-  #home-view .hero-actions { flex-wrap:wrap; gap:8px; }
-  #home-view .preview { padding:20px; }
-  #home-view .floating-note { position:relative; right:auto; bottom:auto; justify-self:end; margin-top:-12px; }
-  #home-view .hero-visual { padding:12px 0 28px; }
-  #home-view .orbit { max-width:100%; }
-  #home-view .features article { padding:10px 0; }
-  #home-view .detail-card { padding:20px; }
-  #home-view .detail-section { scroll-margin-top:85px; }
-  .shared-footer { padding:20px 16px; gap:6px; }
-  #app-message { bottom:calc(85px + env(safe-area-inset-bottom,0px)); }
+  #transaction-table {
+    display: block;
+    width: 100%;
+  }
+  #transaction-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #transaction-table tbody {
+    display: block;
+  }
+  #transaction-table .transaction-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 16px;
+    border-bottom: 1px solid #e8ebe4;
+  }
+  #transaction-table .transaction-row:last-child {
+    border-bottom: 0;
+  }
+  #transaction-table td {
+    display: block;
+    padding: 0;
+    min-width: 0;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  #transaction-table td:nth-child(1) {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  #transaction-table td:nth-child(1) > div {
+    gap: 10px;
+  }
+  #transaction-table td:nth-child(1) span:last-child {
+    font-size: 15px;
+  }
+  #transaction-table td:nth-child(2) {
+    grid-column: 1/-1;
+    grid-row: 2;
+    padding-left: 46px;
+  }
+  #transaction-table td:nth-child(2) span {
+    display: inline-block;
+    white-space: normal;
+    background: transparent;
+    padding: 0;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  #transaction-table td:nth-child(3) {
+    grid-column: 1/-1;
+    grid-row: 3;
+    padding-left: 46px;
+    font-size: 12px;
+  }
+  #transaction-table td:nth-child(4) {
+    grid-column: 1;
+    grid-row: 4;
+    padding-left: 46px;
+    align-self: center;
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 700;
+  }
+  #transaction-table td:nth-child(5) {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: center;
+  }
+  #transaction-table td:nth-child(5) button {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-grid;
+    place-items: center;
+  }
+  #view-transactions .tx-filter-pill {
+    min-height: 42px;
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  #dashboard-view input:not([type='hidden']),
+  #dashboard-view select,
+  #auth-dialog input,
+  [id^='modal-'] input:not([type='hidden']),
+  [id^='modal-'] select {
+    min-height: 46px;
+    font-size: 16px;
+    max-width: 100%;
+  }
+  #fx-status-badge {
+    white-space: nowrap;
+    flex: none;
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+  #view-plan-a-trip h2 {
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  #fx-currency-grid {
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+    gap: 8px;
+  }
+  #fx-currency-grid > div {
+    min-width: 0;
+  }
+  #fx-currency-grid select {
+    font-size: 16px;
+    padding-left: 8px;
+  }
+  #fx-currency-grid button {
+    height: 46px;
+    width: 44px;
+  }
+  #fx-result {
+    font-size: clamp(21px, 6.8vw, 28px);
+    line-height: 1.3;
+  }
+  #view-plan-a-trip form button,
+  #view-plan-a-trip button[onclick='fetchLiveRates()'] {
+    min-height: 44px;
+  }
+  #trip-expenses-list .trip-expense-row {
+    display: grid;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e8ebe4;
+  }
+  .trip-expense-row > div:first-child {
+    flex-wrap: wrap;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .trip-expense-row > div:last-child {
+    justify-content: space-between;
+  }
+  .trip-expense-row > div:last-child > div {
+    text-align: left;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .trip-expense-row button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  #active-trip-name,
+  #active-trip-dest,
+  #saved-trips-list button {
+    overflow-wrap: anywhere;
+  }
+  [id^='modal-'] {
+    padding: 12px !important;
+  }
+  [id^='modal-'] > div {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    padding: 20px;
+  }
+  [id^='modal-'] button {
+    min-height: 44px;
+  }
+  #auth-dialog {
+    max-height: calc(100dvh - 24px);
+    width: calc(100% - 24px);
+  }
+  #home-view {
+    padding-inline: 20px;
+  }
+  #home-view .hero h1 {
+    font-size: clamp(38px, 11vw, 56px);
+  }
+  #home-view .hero-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #home-view .preview {
+    padding: 20px;
+  }
+  #home-view .floating-note {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    justify-self: end;
+    margin-top: -12px;
+  }
+  #home-view .hero-visual {
+    padding: 12px 0 28px;
+  }
+  #home-view .orbit {
+    max-width: 100%;
+  }
+  #home-view .features article {
+    padding: 10px 0;
+  }
+  #home-view .detail-card {
+    padding: 20px;
+  }
+  #home-view .detail-section {
+    scroll-margin-top: 85px;
+  }
+  .shared-footer {
+    padding: 20px 16px;
+    gap: 6px;
+  }
+  #app-message {
+    bottom: calc(85px + env(safe-area-inset-bottom, 0px));
+  }
 }
-@media(max-width:360px) {
-  #shared-header .topbar-inner { padding-inline:12px!important; }
-  #shared-header .brand small { font-size:9px; }
-  #account-actions .profile-avatar { display:none; }
-  #dashboard-view > div { padding-inline:12px!important; }
-  #transaction-table .transaction-row { padding:12px; gap:6px 8px; }
-  #transaction-table td:nth-child(4) { padding-left:0; }
-  #home-view .preview { padding:16px; }
+@media (max-width: 360px) {
+  #shared-header .topbar-inner {
+    padding-inline: 12px !important;
+  }
+  #shared-header .brand small {
+    font-size: 9px;
+  }
+  #account-actions .profile-avatar {
+    display: none;
+  }
+  #dashboard-view > div {
+    padding-inline: 12px !important;
+  }
+  #transaction-table .transaction-row {
+    padding: 12px;
+    gap: 6px 8px;
+  }
+  #transaction-table td:nth-child(4) {
+    padding-left: 0;
+  }
+  #home-view .preview {
+    padding: 16px;
+  }
 }
-@media(max-width:700px) {
-  #dashboard-view > div > .relative > .pointer-events-none { display:none; }
-  #dashboard-view .view-section > section:first-child > div:first-child > div:first-child { flex-wrap:wrap; }
-  #view-overview .text-numeric-currency + span { flex:none; }
-  #view-overview .text-numeric-currency { min-width:0; }
-  #view-overview #budget-spent { min-width:0; }
-  #view-overview #budget-limit-label { min-width:0; }
-  #view-overview #budget-spent + span { overflow-wrap:anywhere; }
-  #view-transactions .tx-filter-pill { min-width:0; }
-  #view-transactions .tx-filter-pill:first-child { padding-inline:16px; }
-  #transaction-table td:nth-child(4) { overflow-wrap:anywhere; }
-  #view-plan-a-trip #fx-status-badge { margin-left:8px; }
-  #view-plan-a-trip #fx-status-badge + * { min-width:0; }
-  #view-plan-a-trip #fx-rate-info { overflow-wrap:anywhere; }
-  #view-plan-a-trip #saved-trips-list button { min-height:48px; }
-  #view-plan-a-trip #trip-expenses-list button { flex:none; }
-  #modal-transaction form .grid, #modal-trip form .grid { grid-template-columns:minmax(0,1fr); }
-  #auth-dialog .auth-card { padding:24px; }
-  #auth-dialog .auth-card button[type=submit] { min-height:46px; }
-  #home-view .hero-copy, #home-view .hero-visual, #home-view .travel-section > *, #home-view .detail-grid > * { min-width:0; }
-  #home-view .visual-caption { text-align:center; }
-  #home-view .sample-row { flex-wrap:wrap; }
-  #main-nav a:focus:not(:focus-visible) { outline:none; }
+@media (max-width: 700px) {
+  #dashboard-view > div > .relative > .pointer-events-none {
+    display: none;
+  }
+  #dashboard-view .view-section > section:first-child > div:first-child > div:first-child {
+    flex-wrap: wrap;
+  }
+  #view-overview .text-numeric-currency + span {
+    flex: none;
+  }
+  #view-overview .text-numeric-currency {
+    min-width: 0;
+  }
+  #view-overview #budget-spent {
+    min-width: 0;
+  }
+  #view-overview #budget-limit-label {
+    min-width: 0;
+  }
+  #view-overview #budget-spent + span {
+    overflow-wrap: anywhere;
+  }
+  #view-transactions .tx-filter-pill {
+    min-width: 0;
+  }
+  #view-transactions .tx-filter-pill:first-child {
+    padding-inline: 16px;
+  }
+  #transaction-table td:nth-child(4) {
+    overflow-wrap: anywhere;
+  }
+  #view-plan-a-trip #fx-status-badge {
+    margin-left: 8px;
+  }
+  #view-plan-a-trip #fx-status-badge + * {
+    min-width: 0;
+  }
+  #view-plan-a-trip #fx-rate-info {
+    overflow-wrap: anywhere;
+  }
+  #view-plan-a-trip #saved-trips-list button {
+    min-height: 48px;
+  }
+  #view-plan-a-trip #trip-expenses-list button {
+    flex: none;
+  }
+  #modal-transaction form .grid,
+  #modal-trip form .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #auth-dialog .auth-card {
+    padding: 24px;
+  }
+  #auth-dialog .auth-card button[type='submit'] {
+    min-height: 46px;
+  }
+  #home-view .hero-copy,
+  #home-view .hero-visual,
+  #home-view .travel-section > *,
+  #home-view .detail-grid > * {
+    min-width: 0;
+  }
+  #home-view .visual-caption {
+    text-align: center;
+  }
+  #home-view .sample-row {
+    flex-wrap: wrap;
+  }
+  #main-nav a:focus:not(:focus-visible) {
+    outline: none;
+  }
 }
-@media(max-width:360px) {
-  #view-plan-a-trip #fx-status-badge { font-size:9px; padding:3px 5px; }
-  #view-plan-a-trip #fx-currency-grid { grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr); gap:5px; }
-  #view-plan-a-trip #fx-currency-grid button { width:38px; }
+@media (max-width: 360px) {
+  #view-plan-a-trip #fx-status-badge {
+    font-size: 9px;
+    padding: 3px 5px;
+  }
+  #view-plan-a-trip #fx-currency-grid {
+    grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr);
+    gap: 5px;
+  }
+  #view-plan-a-trip #fx-currency-grid button {
+    width: 38px;
+  }
 }

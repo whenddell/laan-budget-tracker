@@ -1,42 +1,205 @@
 @layer base {
-      html, body { margin: 0; padding: 0; }
-      body { overscroll-behavior: none; }
-      main > :first-child { margin-top: 0 !important; }
-      main > :last-child { margin-bottom: 0 !important; }
-    }
-    ::-webkit-scrollbar { display: none; }
-    .fade-in { animation: fadeIn 0.2s ease-out forwards; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-[hidden]{display:none!important}
-#boot-status{display:none;padding:3rem;text-align:center} .loading-app #boot-status{display:block} .loading-app>header,.loading-app>main,.loading-app>footer{display:none!important}
-#app-message{position:fixed;bottom:1rem;right:1rem;max-width:calc(100% - 2rem);z-index:100;background:#365b50;color:white;padding:1rem 1.25rem;border-radius:12px;box-shadow:0 4px 20px #0002}
-button:disabled{opacity:.5;cursor:not-allowed}
-@media(max-width:700px){header>div{height:auto!important;min-height:100px;flex-wrap:wrap;gap:8px!important;padding:10px 14px!important}#main-nav{order:3;width:100%;justify-content:center}main{padding-top:112px!important}.nav-pill{white-space:nowrap;padding:6px 12px!important}}
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    overscroll-behavior: none;
+  }
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+::-webkit-scrollbar {
+  display: none;
+}
+.fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+[hidden] {
+  display: none !important;
+}
+#boot-status {
+  display: none;
+  padding: 3rem;
+  text-align: center;
+}
+.loading-app #boot-status {
+  display: block;
+}
+.loading-app > header,
+.loading-app > main,
+.loading-app > footer {
+  display: none !important;
+}
+#app-message {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  max-width: calc(100% - 2rem);
+  z-index: 100;
+  background: #365b50;
+  color: white;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #0002;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media (max-width: 700px) {
+  header > div {
+    height: auto !important;
+    min-height: 100px;
+    flex-wrap: wrap;
+    gap: 8px !important;
+    padding: 10px 14px !important;
+  }
+  #main-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  main {
+    padding-top: 112px !important;
+  }
+  .nav-pill {
+    white-space: nowrap;
+    padding: 6px 12px !important;
+  }
+}
 
-.hidden{display:none!important}
+.hidden {
+  display: none !important;
+}
 
-@media(max-width:390px){#main-nav .nav-pill{padding:6px 8px!important;font-size:12px}#main-nav{gap:2px!important}}
+@media (max-width: 390px) {
+  #main-nav .nav-pill {
+    padding: 6px 8px !important;
+    font-size: 12px;
+  }
+  #main-nav {
+    gap: 2px !important;
+  }
+}
 
-.loading-app #app-message{display:none!important}
+.loading-app #app-message {
+  display: none !important;
+}
 
 /* Shared destructive-action confirmation */
-#delete-dialog { margin:auto; width:min(420px,calc(100% - 32px)); padding:0; border:1px solid #e6e7e2; border-radius:20px; background:#fff; color:#252825; box-shadow:0 20px 70px #20382b30; }
-#delete-dialog[open] { animation:delete-enter .2s ease-out both; }
-#delete-dialog::backdrop { background:#26352b44; backdrop-filter:blur(6px); }
-.delete-card { padding:28px; }
-.delete-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:14px; background:#f9eae6; color:#a23e37; margin-bottom:18px; }
-.delete-icon span { font-size:25px; }
-.delete-card h2 { font-size:23px; line-height:1.3; font-weight:700; letter-spacing:-.5px; margin:0 0 9px; }
-.delete-card p { font-size:14px; line-height:1.65; color:#65716a; margin:0 0 24px; overflow-wrap:anywhere; }
-.delete-actions { display:flex; justify-content:flex-end; gap:10px; }
-.delete-actions button { min-height:44px; padding:10px 17px; border-radius:9px; font-size:14px; font-weight:700; transition:background .18s ease; }
-.delete-cancel { background:#f0f2ed; color:#365b50; }
-.delete-cancel:hover { background:#e3e8e1; }
-.delete-confirm { background:#a23e37; color:#fff; }
-.delete-confirm:hover { background:#84322d; }
-@keyframes delete-enter { from { opacity:0; transform:translateY(8px) scale(.98); } to { opacity:1; transform:none; } }
-@media(max-width:480px) { .delete-card { padding:22px; } .delete-actions button { flex:1; } }
-@media(prefers-reduced-motion:reduce) { #delete-dialog[open] { animation:none; } .delete-actions button { transition:none; } }
+#delete-dialog {
+  margin: auto;
+  width: min(420px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid #e6e7e2;
+  border-radius: 20px;
+  background: #fff;
+  color: #252825;
+  box-shadow: 0 20px 70px #20382b30;
+}
+#delete-dialog[open] {
+  animation: delete-enter 0.2s ease-out both;
+}
+#delete-dialog::backdrop {
+  background: #26352b44;
+  backdrop-filter: blur(6px);
+}
+.delete-card {
+  padding: 28px;
+}
+.delete-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #f9eae6;
+  color: #a23e37;
+  margin-bottom: 18px;
+}
+.delete-icon span {
+  font-size: 25px;
+}
+.delete-card h2 {
+  font-size: 23px;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 0 0 9px;
+}
+.delete-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #65716a;
+  margin: 0 0 24px;
+  overflow-wrap: anywhere;
+}
+.delete-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.delete-actions button {
+  min-height: 44px;
+  padding: 10px 17px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background 0.18s ease;
+}
+.delete-cancel {
+  background: #f0f2ed;
+  color: #365b50;
+}
+.delete-cancel:hover {
+  background: #e3e8e1;
+}
+.delete-confirm {
+  background: #a23e37;
+  color: #fff;
+}
+.delete-confirm:hover {
+  background: #84322d;
+}
+@keyframes delete-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 480px) {
+  .delete-card {
+    padding: 22px;
+  }
+  .delete-actions button {
+    flex: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #delete-dialog[open] {
+    animation: none;
+  }
+  .delete-actions button {
+    transition: none;
+  }
+}
